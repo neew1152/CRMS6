@@ -1,0 +1,71 @@
+void Operation() {
+  Mission_1();
+  Mission_2();
+  Mission_3();
+  Mission_4();
+  // Mission_5();
+}
+
+//                   0 หน้า | 1 ถอย          Bridge 4100
+//                                                 1750
+// moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+//                                                 4400
+//                                                 6500
+//                                                 8600
+//                                                 10700
+//                                                 13250
+
+void Mission_1() {
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 4400 + 1750, 3, 1, 1);
+  dow_F();
+}
+
+void Mission_2() {
+  moveStraightPID_Encoder(1, Fix_direction(), 60, 1750, 3, 1, 1);
+  turnByAngle_fix(90, 0);
+  MoveBack_untilline_SetUpbody(375);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 6500, 3, 1, 1);
+  turnByAngle_fix(-90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 1750, 3, 1, 1);
+  dow_F();
+}
+
+void Mission_3() {
+  moveStraightPID_Encoder(1, Fix_direction(), 60, 1750, 3, 1, 1);
+  MoveBack_untilline_SetUpbody(375);
+  turnByAngle_fix(-90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+  turnByAngle_fix(-90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+  turnByAngle_fix(-90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+  turnByAngle_fix(90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 1750, 3, 1, 1);
+  dow_F();
+}
+
+void Mission_4() {
+  moveStraightPID_Encoder(1, Fix_direction(), 60, 1750, 3, 1, 1);
+  MoveBack_untilline_SetUpbody(375);
+  turnByAngle_fix(90, 0);
+  MoveBack_untilline_SetUpbody(375);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+  turnByAngle_fix(90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+  turnByAngle_fix(90, 0);
+
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 2250, 3, 1, 1);
+  moveStraightPID_Encoder(0, Fix_direction(), 30, 4100, 3, 1, 0);
+  turnByAngle_fix(90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 30, 4100, 3, 1, 0);
+  turnByAngle_fix(-90, 0);
+
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 4400, 3, 1, 1);
+  turnByAngle_fix(-90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 6500, 3, 1, 1);
+  turnByAngle_fix(-90, 0);
+  moveStraightPID_Encoder(0, Fix_direction(), 60, 1750, 3, 1, 1);
+}
+
+void Mission_5() {
+}
