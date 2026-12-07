@@ -1,10 +1,11 @@
-# Setup Windows Environment - ตั้งค่าสภาพแวดล้อม Windows
+# Windows Environment
 
 https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers
 
 ---
 
-# Setup Arduino IDE Environment - ตั้งค่าสภาพแวดล้อม Arduino IDE
+# Arduino IDE Environment
+
 ![Preferences.png](Ref-Img/Preferences.png)
 
 File > Preferences
