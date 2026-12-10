@@ -48,6 +48,14 @@ void BackBlock100(float numblock, char select) {
   Backward_100(numblock, select);
 }
 
+void KA() {
+  BalanceArm('A');
+}
+
+void KC() {
+  BalanceArm('C');
+}
+
 void dropCanManual(int drop_height, char gripper) {
   dropManual(drop_height, gripper);
 }
