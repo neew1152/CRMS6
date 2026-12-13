@@ -1,0 +1,2 @@
+- https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers
+- https://github.com/pt-robotics/esp32/raw/main/package_ptbot_index.json

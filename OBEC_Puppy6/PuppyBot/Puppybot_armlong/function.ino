@@ -1,0 +1,550 @@
+void RedCradleUP(){ /*แขนจับขึ้นแท่นสีแดง*/
+  armUp_pass();
+  armUp_pass();
+  armUp();
+}
+void RedCradleDonw(){ /*แขนจับลงจากแท่นสีแดง*/
+  armDonw_pass();
+  armDonw_pass();
+  armDonw();
+}
+
+void YellowCradleUP(){ /*แขนจับขึ้นแท่นสีเหลือง*/
+  armUp_pass();
+  armUp();
+}
+void YellowCradleDonw(){ /*แขนจับลงจากแท่นสีเหลือง*/
+  armDonw_pass();
+  armDonw();
+}
+
+void Green_and_WhiteCradleUP(){ /*แขนจับขึ้นแท่นสีเขียวและแท่นสีขาวได้*/
+  armUp();
+}
+
+void Green_and_WhiteCradleDonw(){ /*แขนจับลงจากแท่นสีเขียวและแท่นสีขาวได้*/
+  armDonw();
+}
+void armUp_delay(){ /*แขนขึ้นนับเวลา*/
+  motor(3,  50);
+  delay(150);
+  motor(3,0);delay(300);
+}
+void armdonw_delay(){ /*แขนลงนับเวลา*/
+  motor(3, -20);
+  delay(150);
+  motor(3,0);
+}
+void armdonw_andGripeUp(){ /*แขนลงจับและแขนขึ้น*/
+  motor(3, -10);
+  delay(400);
+  motor(3,0);
+  Gripe_Both();
+  armUp_delay();
+}
+void armUp(){ /*มือขึ้นจนกว่าจะเจอแถบสีดำ*/
+  motor(3,40);
+  delay(50);
+  motor(3,0);
+  while ((ADC(4) > Ref4)){
+    motor(3,40);
+  }
+  motor(3,0);delay(200);
+}
+void armUp_pass(){ /*มือขึ้นจนกว่าจะผ่านแถบสีดำ*/
+  motor(3,  40);
+  delay(130);
+  while (true) {
+    if ((ADC(4)) <= Ref4) {
+      motor(3,0);break;
+    } else {
+      motor(3,  40);
+    }
+  }
+  motor(3,  40);
+  delay(60);
+  motor(3,0);
+}
+void armDonw(){ /*มือลงจนกว่าจะเจอแถบสีดำ*/
+  motor(3, -20);
+  delay(100);
+  while (true) {
+    if ((ADC(4)) <= Ref4) {
+      motor(3,0);break;
+    } else {
+      motor(3, -20);
+    }
+  }
+  motor(3,0);delay(200);
+}
+void armDonw_pass(){ /*มือลงจนกว่าจะผ่านแถบสีดำ*/
+  motor(3, -20);
+  delay(100);
+  while (true) {
+    if ((ADC(4)) <= Ref4) {
+      motor(3,0);break;
+    } else {
+      motor(3, -20);
+    }
+  }
+  motor(3, -20);
+  delay(50);
+  motor(3,0);
+}
+
+void arm_Setup_Both(){ /*เซ็ตแขนจับให้ตรง*/
+  ao();
+  servoRun(1, 50);
+  servoRun(2, 150);
+  delay(50);
+}
+void arm_Setup_Right(){ /*เซ็ตแขนขวาให้ตรง*/
+  ao();
+  servoRun(1, 50);
+  delay(50);
+}
+void arm_Setup_Left(){ /*เซ็ตแขนซ้ายให้ตรง*/
+  ao();
+  servoRun(2, 150);
+  delay(50);
+}
+
+void Gripe_Both(){ /*จับกระป๋องทั้งสองฝั่ง*/
+  ao();
+  delay(100);
+  servoRun(3, 150);
+  servoRun(4, 150);
+  delay(300);
+}
+void Gripe_Right(){ /*จับกระป๋องขวา*/
+  ao();
+  delay(100);
+  servoRun(4, 150);
+  delay(300);
+}
+void Gripe_Left(){ /*จับกระป๋องซ้าย*/
+  ao();
+  delay(100);
+  servoRun(3, 150);
+  delay(300);
+}
+
+void Put_Both(){ /*ปล่อยกระป๋องทั้งสองฝั่ง*/
+    ao();
+  delay(200);
+  servoRun(3, 125);
+  servoRun(4, 120);
+  delay(300);
+  servoRun(3, 90);
+  servoRun(4, 90);
+  delay(100);
+}
+void Put_Left(){ /*ปล่อยกระป๋องซ้าย*/
+    ao();
+  delay(200);
+  servoRun(3, 125);
+  delay(300);
+  servoRun(3, 90);
+  delay(100);
+}
+void Put_Right(){ /*ปล่อยกระป๋องขวา*/
+    ao();
+  delay(200);
+  servoRun(4, 120);
+  delay(300);
+  servoRun(4, 90);
+  delay(100);
+}
+
+
+void readyPut_both(){ /*แขนเอียงพร้อมวางทั้งสองฝั่ง*/
+  ao();
+  servoRun(1, 55);
+  servoRun(2, 140);
+  delay(300);
+}
+void readyPut_Left(){ /*แขนเอียงพร้อมวางซ้าย*/
+  ao();
+  servoRun(1, 55);
+  delay(300);
+}
+void readyPut_Right(){ /*แขนเอียงพร้อมวางขวา*/
+  ao();
+  servoRun(2, 140);
+  delay(300);
+}
+
+void readyPut_middle_Left(){ /*แขนเอียงพร้อมวางตรงกลางซ้าย*/
+  ao();
+  servoRun(1, 25);
+  delay(300);
+}
+void readyPut_middle_Right(){ /*แขนเอียงพร้อมวางตรงกลางขวา*/
+  ao();
+  servoRun(2, 165);
+  delay(300);
+}
+
+void shake_LeftMiddle(){ /* เขย่ากระป๋องซ้ายกลาง*/
+    for (j = 25; j >= 10; j--) {
+    servoRun(1, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 10; j <= 30; j++) {
+    servoRun(1, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 30; j >= 25; j--) {
+    servoRun(1, j);
+    delay(20);
+  }
+}
+
+void shake_Left(){ /*เขย่ากระป๋องซ้าย*/
+    for (j = 55; j <= 60; j++) {
+    servoRun(1, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 60; j >= 50; j--) {
+    servoRun(1, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 50; j <= 55; j++) {
+    servoRun(1, j);
+    delay(20);
+  }
+}
+
+void shake_Right(){ /*เขย่าขวา*/
+    for (j = 140; j <= 145; j++) {
+    servoRun(2, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 145; j >= 135; j--) {
+    servoRun(2, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 135; j <= 140; j++) {
+    servoRun(2, j);
+    delay(20);
+  }
+}
+
+
+void shake_RightMiddle(){ /*เขย่าขวากลาง*/
+    for (j = 165; j <= 170; j++) {
+    servoRun(2, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 170; j >= 160; j--) {
+    servoRun(2, j);
+    delay(20);
+  }
+  delay(50);
+  for (j = 160; j <= 165; j++) {
+    servoRun(2, j);
+    delay(20);
+  }
+}
+
+void Putboth_shake(){
+  motor(3, -10);
+  delay(300);
+  motor(3, 0);
+  servoRun(3, 125);
+  unsigned long loop_timer = millis();
+  while (millis() - loop_timer < 500) {
+    shake_Left();
+    shake_Left();
+    shake_Left();
+    shake_Right();
+    shake_Right();
+    shake_Right();
+  }
+  ao();
+  Put_Both();
+}
+
+void Putleft_shake(){ /*วางกระป๋องซ้ายเขย่าเข้าจุดเขียว*/
+  motor(3, -10);
+  delay(300);
+  motor(3, 0);
+  servoRun(3, 125);
+  unsigned long loop_timer = millis();
+  while (millis() - loop_timer < 500) {
+    shake_Left();
+    shake_Left();
+    shake_Left();
+  }
+  ao();Put_Left();
+}
+
+void PutMiddle_Left(){ /*ปล่อยกระป๋องซ้ายเขย่าเข้าจุดเหลือง*/
+    motor(3, -10);
+  delay(300);
+  motor(3, 0);
+  servoRun(3, 125);
+  unsigned long loop_timer = millis();
+  while (millis() - loop_timer < 500) {
+    shake_LeftMiddle();
+    shake_LeftMiddle();
+    shake_LeftMiddle();
+  }
+  ao();Put_Left();
+}
+
+void PutMiddle_Right(){ /*ปล่อยกระป๋องขวาเขย่าเข้าจุดเหลือง*/
+  motor(3, -10);
+  delay(300);
+  motor(3, 0);
+  servoRun(4, 120);
+  unsigned long loop_timer = millis();
+  while (millis() - loop_timer < 500) {
+    shake_RightMiddle();
+    shake_RightMiddle();
+    shake_RightMiddle();
+  }
+  ao();Put_Right();
+}
+void Putright_shake(){ /*ปล่อยกระป๋องขวาเขย่าเข้าจุดแดง*/
+    motor(3, -10);
+  delay(300);
+  motor(3, 0);
+  servoRun(4, 120);
+  unsigned long loop_timer = millis();
+  while (millis() - loop_timer < 500) {
+    shake_Right();
+    shake_Right();
+    shake_Right();
+  }
+  ao();Put_Right();
+}
+
+void changecan_Right_to_Left(){ /*ย้ายกระป๋องจากฝั้งขวาไปฝั่งซ้าย*/
+  servoRun(3, 90);
+  servoRun(1, 25);
+  delay(250);
+  servoRun(2, 175);
+  delay(100);
+  Gripe_Left();
+  servoRun(4, 100);
+  arm_Setup_Left();
+  delay(200);
+  arm_Setup_Right();
+}
+void changecan_Left_to_Right(){ /*ย้ายกระป๋องฝั่งซ้ายไปฝั่งขวา*/
+  servoRun(4, 90);
+  servoRun(2, 170);
+  delay(250);
+  servoRun(1, 25);
+  delay(100);
+  Gripe_Right();
+  servoRun(3, 100);
+  arm_Setup_Right();
+  delay(200);
+  arm_Setup_Left();
+}
+
+void MoveFW_untilline_chack(int delayBW){ /*เดินหน้าจนกว่าจะเจอเส้นตัดและทำการตั้งตรง*/
+    while (((ADC(0)) >= Ref0) && ((ADC(1)) >= Ref1)) {
+    motor(1, 20);
+    motor(2, 20);
+  }
+  if ((ADC(0)) <= Ref0) {
+    while ((ADC(1)) >= Ref1) {
+      motor(1, 0);
+      motor(2, 50);
+    }
+  } else if ((ADC(1)) <= Ref1) {
+    while ((ADC(0)) >= Ref0) {
+      motor(1, 50);
+      motor(2, 0);
+    }
+  }
+  Stopmove();
+  delay(150);
+  motor(1, -30);
+  motor(2, -30);
+  delay(delayBW);
+  Stopmove();
+}
+
+void MoveBW_untilline_chack(int delayFW){ /*ถอยหลังจนกว่าจะเจอเส้นตัดและทำการตั้งตรง*/
+    while (((ADC(2)) >= Ref2) && ((ADC(3)) >= Ref3)) {
+    motor(1, -20);
+    motor(2, -20);
+  }
+  if ((ADC(2)) <= Ref2) {
+    while ((ADC(3)) >= Ref3) {
+      motor(1, -50);
+      motor(2, -0);
+    }
+  } else if ((ADC(3)) <= Ref3) {
+    while ((ADC(2)) >= Ref2) {
+      motor(1, -0);
+      motor(2, -50);
+    }
+  }
+  Stopmove();
+  delay(150);
+  motor(1, 30);
+  motor(2, 30);
+  delay(delayFW);
+  Stopmove();
+}
+
+void MoveGyro_untilsensor_distant(int distant,int Movedirection,int targetYaw_straight,int speed,int kp,int kd){  /*เดินหน้าแบบเลือกทิศจนกว่าจะเจอเซนเซอร์วัดระยะ*/
+  while(!((ADC(5)) > distant)){
+  MoveStraightDirection_step(Movedirection,targetYaw_straight,speed,kp,kd);
+  }
+  ao();
+}
+
+void check_color(){ /*ตรวจสอบค่าสี*/
+  tft_.fillScreen(0x0);
+  delay(100);
+  return_color = 0;
+  RED = (Read_Color_TCS(0));
+  GREEN = (Read_Color_TCS(1));
+  BLUE = (Read_Color_TCS(2));
+  notthing = (Read_Color_TCS(3));
+  delay(100);
+  if (((RED >= 155) && (GREEN <= 80)) && (BLUE <= 80)) {
+    return_color = 1;
+    printnumber(50, 50, String("Red"), 3, 0xf800, 0xffff);} else if (((RED <= 90) && (GREEN >= 120)) && (BLUE <= 105)) {
+    return_color = 2;
+    printnumber(50, 50, String("Green"), 3, 0x4c0, 0xffff);} else if (((RED >= 130) && (GREEN >= 110)) && (BLUE <= 60)) {
+    return_color = 3;
+    printnumber(50, 50, String("Yellow"), 3, 0xffe0, 0xffff);} else if (notthing > 7000) {
+    return_color = 4;
+    printnumber(50, 50, String("notthing"), 2, 0x3186, 0xffff);}
+  ao();
+}
+
+void Moveuntil_sensorDistant(){ /*เดินหน้าปกติจนกว่าเซนเซอร์วัดระยะจะเจอ*/
+    while (true) {
+    if ((ADC(5)) >= 650) {
+      ao();
+      break;
+    } else {
+      motor(1,20);motor(2,20);}
+  }
+  ao();
+}
+
+void Moveuntil_sensorDistant_Middle(){ /*เดินหน้าปกติจนกว่าเซนเซอร์วัดระยะจะเจอระยะปล่อยจุดกลาง*/
+    while (true) {
+    if ((ADC(5)) >= 700) {
+      ao();
+      break;
+    } else {
+      motor(1,20);motor(2,20);}
+  }
+  ao();
+}
+
+void checkcolor_and_Putcanfrist(){ /*เช็คสีกระป๋องแรกและทำเงื่อนไขวางกระป๋อง*/
+  check_color();
+  color = return_color;
+  if (color == 3) {
+    Left_hand_dodge();
+    readyPut_middle_Right();
+    Moveuntil_sensorDistant();
+    PutMiddle_Right();
+  } 
+  else if (color == 2) {
+    readyPut_middle_Right();
+    Moveuntil_sensorDistant();
+    Put_Right();
+    moveStraightSnapToNearest(1,20,1500,1,0,0.5,0);
+    changecan_Left_to_Right();
+    Right_hand_dodge();
+    readyPut_middle_Left();
+    Moveuntil_sensorDistant();
+    Gripe_Left();
+    motor(3,40);
+    delay(150);
+    motor(3,0);
+    readyPut_Left();
+    Putleft_shake();
+  } 
+  else if (color == 1) {
+    readyPut_Right();
+    Left_hand_dodge();
+    Moveuntil_sensorDistant();
+    Putright_shake();
+  }
+}
+void checkcolor_and_PutcanSecond(){ /*เช็คสีกระป๋องที่สองและทำเงื่อนไขวางกระป๋อง*/
+  moveStraightSnapToNearest(1,20,1500,1,0,0.5,0);
+  motor(3,40);
+  delay(170);
+  motor(3,0);
+  check_color();
+  color = return_color;
+  if (color == 1) {
+    readyPut_Right();
+    Left_hand_dodge();
+    Moveuntil_sensorDistant();
+    Putright_shake();
+  } 
+  else if (color == 2) {
+    changecan_Right_to_Left();
+    readyPut_Left();
+    Right_hand_dodge();
+    Moveuntil_sensorDistant();
+    Putleft_shake();
+  } 
+  else if (color == 3) {
+    readyPut_middle_Right();
+    Left_hand_dodge();
+    Moveuntil_sensorDistant();
+    PutMiddle_Right();
+  } 
+  else if (color == 4) {
+    changecan_Left_to_Right();
+  check_color();
+  color = return_color;
+    if (color == 1) {
+    readyPut_Right();
+    Left_hand_dodge();
+    Moveuntil_sensorDistant();
+    Putright_shake();
+    } 
+    else if (color == 2) {
+    changecan_Right_to_Left();
+    readyPut_Left();
+    Right_hand_dodge();
+    Moveuntil_sensorDistant();
+    Putleft_shake();
+    } 
+    else if (color == 3) {
+    readyPut_middle_Right();
+    Left_hand_dodge();
+    Moveuntil_sensorDistant();
+    PutMiddle_Right();
+    }
+  }
+}
+
+void Left_hand_dodge(){/*มือจับซ้ายหลบแท่น*/
+  servoRun(1, 110);
+  delay(200);
+}
+void Right_hand_dodge(){/*มือจับขวาหลบแท่น*/
+  servoRun(2, 90);
+  delay(200);
+}
+void Stopmove(){ /*หยุด*/
+  motor(1,0);
+  motor(3,0);
+  motor(2,0);
+  motor(4,0);
+}
