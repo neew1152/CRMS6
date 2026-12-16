@@ -105,7 +105,7 @@ void setup() {
   servo_arm.setPWMFreq(50);
   servoWrite(chanal_Stock_Tray_Left, Tray_In_Left);
   servoWrite(chanal_Stock_Tray_Right, Tray_In_Right);
-  BalanceArm('O');
+  BalanceArm('A');
   // ShowValue_Sensor();    // เซ็นเซอร์จับเส้น โชว์ที่หุ่นยนต์
   // ShowDistanceSensor();  // เซ็นเซอร์ระยะทาง โชว์ที่คอม
   // calibrateIMU();        // เซ็นเซอร์ไจโร ไม่มีโชว์
