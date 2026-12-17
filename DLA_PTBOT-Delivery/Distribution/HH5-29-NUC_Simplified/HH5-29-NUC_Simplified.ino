@@ -64,25 +64,30 @@ unsigned long after_place_can_distance = 775;
 
 int Swing_Left = 60;                        // S0 สวิงแขนซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Right = 55;                       // S1 สวิงแขนขวา (เพิ่มอ้าออก ลดหุบเข้า)
-int Swing_Left_side = Swing_Left + 10;      // S0 สวิงแขนซ้าย วางวัตถุซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Left_side = Swing_Left + 15;      // S0 สวิงแขนซ้าย วางวัตถุซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Left_center = Swing_Left - 25;    // S0 สวิงแขนซ้าย วางวัตถุกลาง (เพิ่มอ้าออก ลดหุบเข้า)
-int Swing_Right_side = Swing_Right + 10;    // S1 สวิงแขนขวา วางวัตถุขวา (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Right_side = Swing_Right + 15;    // S1 สวิงแขนขวา วางวัตถุขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Right_center = Swing_Right - 25;  // S1 สวิงแขนขวา วางวัตถุกลาง (เพิ่มอ้าออก ลดหุบเข้า)
-int Swing_Stock_Left = Swing_Left + 93;     // S0 สวิงแขนซ้าย เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
-int Swing_Stock_Right = Swing_Right + 93;   // S1 สวิงแขนขวา เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Stock_Left = Swing_Left + 94;     // S0 สวิงแขนซ้าย เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Stock_Right = Swing_Right + 95;   // S1 สวิงแขนขวา เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Left_Out = Swing_Left + 60;       // S0 สวิงแขนซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Right_Out = Swing_Right + 60;     // S1 สวิงแขนขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int swing_switch_can_left = 26;             // S0 สวิงแขนซ้าย สลับกระป๋อง (ลดหุบเข้า เพิ่มอ้าออก)
 int swing_switch_can_right = 29;            // S1 สวิงแขนซ้าย สลับกระป๋อง (ลดหุบเข้า เพิ่มอ้าออก)
 
-int Open_Left = 77;                      // S2 เปิดมือซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
-int Open_Right = 80;                     // S3 เปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Left = 73;                      // S2 เปิดมือซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Right = 79;                     // S3 เปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Switch_Left = 93;               // S2 เปิดมือซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Switch_Right = 99;              // S3 เปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
 int Close_Left = Open_Left + 55;         // S2 ปิดมือซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
 int Close_Right = Open_Right + 55;       // S3 ปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
 int Open_Stock_Left = Open_Left - 45;    // S2 เปิดมือซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
 int Open_Stock_Right = Open_Right - 45;  // S2 เปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
-int Open_Drop_Left = Open_Left - 60;     // S2 อ้ามือซ้ายเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
-int Open_Drop_Right = Open_Right - 60;   // S3 อ้ามือขวาเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Drop_Left = Open_Left - 55;     // S2 อ้ามือซ้ายเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Drop_Right = Open_Right - 65;   // S3 อ้ามือขวาเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
 
-int Tray_In_Left = 95;                    // S4 เก็บถาดซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
+
+int Tray_In_Left = 88;                    // S4 เก็บถาดซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
 int Tray_In_Right = 100;                  // S5 เก็บถาดขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int Tray_Out_Left = Tray_In_Left - 70;    // S4 อ้าถาดซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
 int Tray_Out_Right = Tray_In_Right + 70;  // S5 อ้าถาดขวา (เพิ่มอ้าออก ลดหุบเข้า)
@@ -105,14 +110,15 @@ void setup() {
   servoWrite(chanal_Stock_Tray_Right, Tray_In_Right);
   BalanceArm('A');
 
-  // ShowValue_Sensor();    // เซ็นเซอร์จับเส้น โชว์ที่หุ่นยนต์
-  // ShowDistanceSensor();  // เซ็นเซอร์ระยะทาง โชว์ที่คอม
-  // calibrateIMU();        // เซ็นเซอร์ไจโร ไม่มีโชว์
+  // ShowValue_Sensor();
+  // ShowDistanceSensor();
+  // calibrateIMU();
 }
 
 void loop() {
   STOP();
   // Operation();
-  // Experiment();
-  // lift(0);
+  Experiment();
+  // BalanceArm('A');
+  lift(0);
 }

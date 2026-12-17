@@ -399,3 +399,33 @@ void spinDegree(int relative_degree) {
     motorWrite(2, -motor_pwm);
   }
 }
+
+void moveToCanPick(float distance) {
+  vTaskResume(sonarTaskHandle);
+  sonar_enable = 1;
+  delay(200);
+  unsigned long int timer = millis();
+  while (readSonar() > distance + 8 && millis() - timer <= 10000) FF(speed_pick_can);
+  timer = millis();
+  delay(100);
+  while (readSonar() > distance && millis() - timer <= 10000) FF(speed_pick_can_slow);
+  FF(10);
+  delay(20);
+  motorStop();
+  vTaskSuspend(sonarTaskHandle);
+  sonar_enable = 0;
+}
+
+void moveToCanPlace(float distance) {
+  vTaskResume(sonarTaskHandle);
+  sonar_enable = 1;
+  delay(200);
+  unsigned long int timer = millis();
+  while (readSonar() > distance + 8 && millis() - timer <= 10000) FF(speed_place_can);
+  timer = millis();
+  delay(100);
+  while (readSonar() > distance && millis() - timer <= 10000) FF(speed_place_can_slow);
+  motorStop();
+  vTaskSuspend(sonarTaskHandle);
+  sonar_enable = 0;
+}

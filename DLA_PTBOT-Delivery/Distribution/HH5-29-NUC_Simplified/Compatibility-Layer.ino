@@ -17,11 +17,12 @@ void sb(short ti, char se) {
 }
 
 void Forward_40(float numblock) {
-  int n = 470;
+  int Base = 650;
+  int Extend = 485;
   if (numblock == 1) {
-    FF(40, 670);
+    FF(40, Base);
   } else {
-    FF(40, 680 + n * (numblock - 1));
+    FF(40, Base + Extend * (numblock - 1));
   }
 }
 
@@ -40,12 +41,12 @@ void Forward_40(float numblock, char select) {
 }
 
 void Forward_60(float numblock) {
-  int s = 515;
-  int n = 305;
+  int Base = 515;
+  int Extend = 305;
   if (numblock == 1) {
-    FF(60, s);
+    FF(60, Base);
   } else {
-    FF(60, s + n * (numblock - 1));
+    FF(60, Base + Extend * (numblock - 1));
   }
 }
 
@@ -64,11 +65,12 @@ void Forward_60(float numblock, char select) {
 }
 
 void Backward_40(float numblock) {
-  int n = 470;
+  int Base = 650;
+  int Extend = 485;
   if (numblock == 1) {
-    BB(40, 670);
+    BB(40, Base);
   } else {
-    BB(40, 680 + n * (numblock - 1));
+    BB(40, Base + Extend * (numblock - 1));
   }
 }
 
@@ -86,12 +88,12 @@ void Backward_40(float numblock, char select) {
 }
 
 void Backward_60(float numblock) {
-  int s = 515;
+  int Base = 515;
   int n = 305;
   if (numblock == 1) {
-    BB(60, s);
+    BB(60, Base);
   } else {
-    BB(60, s + n * (numblock - 1));
+    BB(60, Base + n * (numblock - 1));
   }
 }
 
@@ -150,6 +152,11 @@ void KA() {
 
 void KC() {
   BalanceArm('C');
+}
+
+void PickManual(int pick_height) {
+  if (pick_height != 0) PickManual(pick_height, pick_can_distance);
+  else PickManual(pick_height, pick_can_floor);
 }
 
 void dropCanManual(int drop_height, char gripper) {
