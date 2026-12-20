@@ -328,7 +328,7 @@ void spinDegree(int relative_degree) {
   motorStop();
   delay(10);
   const int min_speed = 20;              // ความเร็วต่ำสุดที่ล้อเริ่มหมุนได้จริงบนพื้นสนาม
-  const int max_speed = 60;              // ความเร็วสูงสุดที่ 70
+  const int max_speed = 70;              // ความเร็วสูงสุดที่ 70
   const float kp = 3.5;                  // ความไวในการเข้าเป้า (แนะนำ 3.0 - 5.0)
   const float kd = 8.0;                  // ตัวช่วยเบรก (ลดลงจาก 15.0 เพราะแรงเฉื่อยที่ความเร็ว 70 น้อยลง)
   const float stop_threshold = 1.0;      // ความคลาดเคลื่อนที่ยอมรับได้ (องศา)
@@ -398,4 +398,34 @@ void spinDegree(int relative_degree) {
     motorWrite(1, motor_pwm);
     motorWrite(2, -motor_pwm);
   }
+}
+
+void moveToCanPick(float distance) {
+  vTaskResume(sonarTaskHandle);
+  sonar_enable = 1;
+  delay(200);
+  unsigned long int timer = millis();
+  while (readSonar() > distance + 8 && millis() - timer <= 10000) FF(speed_pick_can);
+  timer = millis();
+  delay(100);
+  while (readSonar() > distance && millis() - timer <= 10000) FF(speed_pick_can_slow);
+  FF(10);
+  delay(20);
+  motorStop();
+  vTaskSuspend(sonarTaskHandle);
+  sonar_enable = 0;
+}
+
+void moveToCanPlace(float distance) {
+  vTaskResume(sonarTaskHandle);
+  sonar_enable = 1;
+  delay(200);
+  unsigned long int timer = millis();
+  while (readSonar() > distance + 8 && millis() - timer <= 10000) FF(speed_place_can);
+  timer = millis();
+  delay(100);
+  while (readSonar() > distance && millis() - timer <= 10000) FF(speed_place_can_slow);
+  motorStop();
+  vTaskSuspend(sonarTaskHandle);
+  sonar_enable = 0;
 }

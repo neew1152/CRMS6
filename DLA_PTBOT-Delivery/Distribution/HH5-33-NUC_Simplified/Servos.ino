@@ -125,20 +125,19 @@ void PutStock(char arm) {
       servoArmWrite(chanal_Swing_Left, Swing_Stock_Left);
       servoArmWrite(chanal_Swing_Right, Swing_Stock_Right);
       delay(500);
-      lift(7);
+      lift(6);
       delay(750);
       servoArmWrite(chanal_Gripper_Left, Close_Left - Open_Drop_Left);
       servoArmWrite(chanal_Gripper_Right, Close_Right - Open_Drop_Right);
-      delay(750);
-      servoArmWrite(chanal_Gripper_Left, Open_Stock_Left);
-      servoArmWrite(chanal_Gripper_Right, Open_Stock_Right);
       delay(500);
+      lift(14);
+      delay(1500);
       BalanceStock('I');
-      delay(500);
       BalanceArm('S');
-      delay(500);
       BalanceHand('O');
+      delay(750);
       lift(3);
+      delay(750);
       break;
     case 'L':
       lift(14);
@@ -150,15 +149,15 @@ void PutStock(char arm) {
       lift(6);
       delay(750);
       servoArmWrite(chanal_Gripper_Left, Close_Left - Open_Drop_Left);
-      delay(750);
-      servoArmWrite(chanal_Gripper_Left, Open_Stock_Left);
       delay(500);
+      lift(14);
+      delay(1500);
       servoWrite(chanal_Stock_Tray_Left, Tray_In_Left);
-      delay(500);
       servoArmWrite(chanal_Swing_Left, Swing_Left);
-      delay(500);
       servoArmWrite(chanal_Gripper_Left, Close_Left);
+      delay(750);
       lift(3);
+      delay(750);
       break;
     case 'R':
       lift(14);
@@ -167,18 +166,18 @@ void PutStock(char arm) {
       delay(750);
       servoArmWrite(chanal_Swing_Right, Swing_Stock_Right);
       delay(500);
-      lift(7);
+      lift(6);
       delay(750);
       servoArmWrite(chanal_Gripper_Right, Close_Right - Open_Drop_Right);
-      delay(750);
-      servoArmWrite(chanal_Gripper_Right, Open_Stock_Right);
       delay(500);
+      lift(14);
+      delay(1500);
       servoWrite(chanal_Stock_Tray_Right, Tray_In_Right);
-      delay(500);
       servoArmWrite(chanal_Swing_Right, Swing_Right);
-      delay(500);
       servoArmWrite(chanal_Gripper_Right, Close_Right);
+      delay(750);
       lift(3);
+      delay(750);
       break;
   }
 }
@@ -222,12 +221,21 @@ void SwitchHand(char origin) {
 
 void SetGround() {
   lift(0);
-  delay(750);
+  delay(500);
   servoArmWrite(chanal_Gripper_Left, Close_Left - Open_Drop_Left);
   servoArmWrite(chanal_Gripper_Right, Close_Right - Open_Drop_Right);
-  delay(750);
+  delay(500);
   BalanceHand('C');
   lift(3);
+}
+
+void SetGroundStock() {
+  lift(3);
+  delay(500);
+  servoArmWrite(chanal_Gripper_Left, Close_Left - Open_Drop_Left);
+  servoArmWrite(chanal_Gripper_Right, Close_Right - Open_Drop_Right);
+  delay(1000);
+  BalanceHand('C');
 }
 
 void servoArmWrite(byte channel, byte degree) {
@@ -417,7 +425,7 @@ void PickManual(int pick_height, float distance) {
   if (distance != pick_can_floor) {
     moveToCanPick(distance);
   } else {
-    motorTimeDegree(15, 875);
+    motorTimeDegree(15, 950);
     motorTimeDegree(7, 1250);
   }
   lift(pick_height - 1);
@@ -462,7 +470,7 @@ void place1Manual(int drop_height, char from_gripper, char drop_point) {
   BalanceHand('C');
   BalanceArm('S');
   lift(drop_height + 2);
-  delay(500);
+  delay(750);
   switch (from_gripper) {
     case 'l':
       servoArmWrite(chanal_Swing_Right, Swing_Right_Out);

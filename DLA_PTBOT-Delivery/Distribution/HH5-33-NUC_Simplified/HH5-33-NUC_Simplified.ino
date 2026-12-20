@@ -26,8 +26,8 @@ Adafruit_PWMServoDriver servo_arm = Adafruit_PWMServoDriver(0x41, Wire2);
 #define chanal_Stock_Tray_Right 5
 
 //                   S0   S1   S2   S3
-int sensor_min[] = { 100, 115, 100, 130 };  // ดำ
-int sensor_max[] = { 680, 700, 700, 870 };  // ขาว
+int sensor_min[] = { 160, 240, 320, 250 };  // ดำ
+int sensor_max[] = { 820, 840, 950, 950 };  // ขาว
 
 // เดินหน้าหยิบป๋อง
 int speed_pick_can = 25;       // ความเร็วสูงสุด
@@ -38,8 +38,8 @@ int speed_place_can = 30;       // ความเร็วสูงสุด
 int speed_place_can_slow = 15;  // ความเร็วต่ำสุด
 
 // ตะเกียบ
-int Chopsticks_Speed = 20;
-int Chopsticks_Timer = 3000;
+int Chopsticks_Speed = 25;
+int Chopsticks_Timer = 2650;
 
 // พื้น
 int BackwardExtend_Speed = 60;
@@ -55,17 +55,17 @@ int place_right_center = 80;     // วางที่แท่นที่ล�
 int place_right_side = 175;      // วางที่แท่นที่ละข้าง (ถอยเกินให้ลด ถอยน้อยให้เพิ่ม)
 
 // ระยะถอยออก ตอนหยิบ ตอนวาง (ถอยเกินช่องให้ลด ถอยไม่ถึงช่องให้เพิ่ม)
-unsigned long after_pick_can_distance = 775;
-unsigned long after_place_can_distance = 775;
+unsigned long after_pick_can_distance = 850;
+unsigned long after_place_can_distance = 825;
 
-int Swing_Left = 60;                        // S0 สวิงแขนซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
-int Swing_Right = 55;                       // S1 สวิงแขนขวา (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Left = 57;                        // S0 สวิงแขนซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Right = 56;                       // S1 สวิงแขนขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Left_side = Swing_Left + 15;      // S0 สวิงแขนซ้าย วางวัตถุซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Left_center = Swing_Left - 25;    // S0 สวิงแขนซ้าย วางวัตถุกลาง (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Right_side = Swing_Right + 15;    // S1 สวิงแขนขวา วางวัตถุขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Right_center = Swing_Right - 25;  // S1 สวิงแขนขวา วางวัตถุกลาง (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Stock_Left = Swing_Left + 94;     // S0 สวิงแขนซ้าย เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
-int Swing_Stock_Right = Swing_Right + 95;   // S1 สวิงแขนขวา เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
+int Swing_Stock_Right = Swing_Right + 93;   // S1 สวิงแขนขวา เก็บวัตถุ (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Left_Out = Swing_Left + 60;       // S0 สวิงแขนซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
 int Swing_Right_Out = Swing_Right + 60;     // S1 สวิงแขนขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int swing_switch_can_left = 26;             // S0 สวิงแขนซ้าย สลับกระป๋อง (ลดหุบเข้า เพิ่มอ้าออก)
@@ -79,14 +79,14 @@ int Close_Left = Open_Left + 55;         // S2 ปิดมือซ้าย (�
 int Close_Right = Open_Right + 55;       // S3 ปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
 int Open_Stock_Left = Open_Left - 45;    // S2 เปิดมือซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
 int Open_Stock_Right = Open_Right - 45;  // S2 เปิดมือขวา (เพิ่มหุบเข้า ลดอ้าออก)
-int Open_Drop_Left = Open_Left - 55;     // S2 อ้ามือซ้ายเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
-int Open_Drop_Right = Open_Right - 65;   // S3 อ้ามือขวาเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Drop_Left = Open_Left - 61;     // S2 อ้ามือซ้ายเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
+int Open_Drop_Right = Open_Right - 71;   // S3 อ้ามือขวาเล็กน้อย เพื่อวางวัตถุให้ลงหลุม (เพิ่มหุบเข้า ลดอ้าออก)
 
 
 int Tray_In_Left = 88;                    // S4 เก็บถาดซ้าย (เพิ่มหุบเข้า ลดอ้าออก)
 int Tray_In_Right = 100;                  // S5 เก็บถาดขวา (เพิ่มอ้าออก ลดหุบเข้า)
 int Tray_Out_Left = Tray_In_Left - 70;    // S4 อ้าถาดซ้าย (เพิ่มอ้าออก ลดหุบเข้า)
-int Tray_Out_Right = Tray_In_Right + 70;  // S5 อ้าถาดขวา (เพิ่มอ้าออก ลดหุบเข้า)
+int Tray_Out_Right = Tray_In_Right + 80;  // S5 อ้าถาดขวา (เพิ่มอ้าออก ลดหุบเข้า)
 
 void setup() {
   Serial.begin(115200);
